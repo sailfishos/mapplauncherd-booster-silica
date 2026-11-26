@@ -53,6 +53,16 @@ Requires:  sailfish-components-gallery-qt5 >= 0.0.48
 %description media
 Application launch booster for Silica/QtQuick2 with QtMultimedia.
 
+%package identity
+Summary:   Launch identity support for Silica boosters
+BuildArch: noarch
+Requires:  %{name}-media = %{version}-%{release}
+Requires:  %{_libexecdir}/mapplauncherd/booster-identity-client
+
+%description identity
+Use mapplauncherd's launch identity supervisor for the shared and
+per-application Silica boosters.
+
 %prep
 %autosetup -n %{name}-%{version}
 
@@ -69,6 +79,20 @@ unset LD_AS_NEEDED
 mkdir -p %{buildroot}%{_userunitdir}/user-session.target.wants || true
 ln -s ../booster-silica-qt5.service %{buildroot}%{_userunitdir}/user-session.target.wants/
 ln -s ../booster-silica-media.service %{buildroot}%{_userunitdir}/user-session.target.wants/
+
+for unit in booster-silica-qt5 booster-silica-qt5@ booster-silica-media booster-silica-media@; do
+    install -D -m 0644 identity/$unit.conf %{buildroot}%{_userunitdir}/$unit.service.d/50-booster-identity.conf
+done
+
+%files identity
+%dir %{_userunitdir}/booster-silica-qt5.service.d
+%dir %{_userunitdir}/booster-silica-qt5@.service.d
+%dir %{_userunitdir}/booster-silica-media.service.d
+%dir %{_userunitdir}/booster-silica-media@.service.d
+%{_userunitdir}/booster-silica-qt5.service.d/50-booster-identity.conf
+%{_userunitdir}/booster-silica-qt5@.service.d/50-booster-identity.conf
+%{_userunitdir}/booster-silica-media.service.d/50-booster-identity.conf
+%{_userunitdir}/booster-silica-media@.service.d/50-booster-identity.conf
 
 %files media
 %attr(2755, root, privileged) %{_libexecdir}/mapplauncherd/booster-silica-media
