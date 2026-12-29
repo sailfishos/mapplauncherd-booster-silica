@@ -57,7 +57,7 @@ Application launch booster for Silica/QtQuick2 with QtMultimedia.
 Summary:   Launch identity support for Silica boosters
 BuildArch: noarch
 Requires:  %{name}-media = %{version}-%{release}
-Requires:  %{_libexecdir}/mapplauncherd/booster-identity-client
+Requires:  mapplauncherd-identity
 
 %description identity
 Use mapplauncherd's launch identity supervisor for the shared and
